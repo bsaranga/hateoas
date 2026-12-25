@@ -8,6 +8,7 @@ namespace Hateoas.Domain.Products;
 public interface IProductRepository
 {
     Task<IReadOnlyList<Product>> ListAsync(CancellationToken ct);
+    Task<ProductPage> SearchAsync(ProductQuery query, CancellationToken ct);
     Task<Product?> FindAsync(int id, CancellationToken ct);
     Task<bool> NameExistsAsync(string name, CancellationToken ct);
     Task AddAsync(Product product, CancellationToken ct);

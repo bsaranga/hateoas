@@ -1,0 +1,29 @@
+<h1>Product catalog</h1>
+<p class="lead">
+  Search, sort and paginate without scripts. Each column header is a link that carries
+  the current search and order; page links carry the whole state with them.
+</p>
+
+<form class="search" method="get" action="/examples/catalog">
+  <input type="hidden" name="sort" value="{{ Sort | htmlAttrSafe }}">
+  <input type="hidden" name="dir" value="{{ Dir | htmlAttrSafe }}">
+
+  <label for="q">Search</label>
+  <div class="search-row">
+    <input id="q" name="q" value="{{ Search | htmlAttrSafe }}" placeholder="Name contains…">
+    <button type="submit">Search</button>
+    <a class="button secondary" href="/examples/catalog">Clear</a>
+    <a class="button secondary" href="/examples/catalog/new">New product</a>
+  </div>
+</form>
+
+{{ part.Notice? }}
+
+<p class="range">{{ Range | htmlTextSafe }}</p>
+{{ part.Body }}
+
+<nav class="pagination" aria-label="Pages">
+  {{ part.PrevLink? }}
+  {{ loop.Pages }}
+  {{ part.NextLink? }}
+</nav>

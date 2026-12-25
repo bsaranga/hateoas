@@ -1,6 +1,5 @@
 using Hateoas.Domain.Products;
-using Hateoas.Features.Products;
-using Hateoas.Features.Site;
+using Hateoas.Features.Examples;
 using Hateoas.Infrastructure;
 using Hateoas.Web;
 using Lissic;
@@ -45,8 +44,8 @@ if (app.Environment.IsDevelopment())
 app.UseStaticFiles();
 app.UseAntiforgery();
 
-app.MapSite();
-app.MapProducts();
+app.MapGet("/", () => Results.Redirect("/examples"));
+app.MapExamples();
 
 app.Map("/error", () => Page.View(new ErrorPage(), "Something went wrong", StatusCodes.Status500InternalServerError));
 app.MapFallback((HttpContext http) =>

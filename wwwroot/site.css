@@ -150,3 +150,66 @@ td button, td.actions button { margin: 0; padding: 0.35rem 0.75rem; font-size: 0
 td.actions { display: flex; gap: 0.5rem; }
 .notice { padding: 0.5rem 0.8rem; background: #e8f4ea; border-left: 4px solid #2e7d32; margin: 0 0 1rem; }
 .notice.error { background: #fdecea; border-left-color: #b00020; }
+
+/* Hypermedia examples */
+.lead { font-size: 1.125rem; color: #444; margin-bottom: 1.5rem; max-width: 38rem; }
+.example-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; max-width: none; }
+.example-card {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid #dde0e5;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+.example-card h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+.example-card h2 a { color: #1c1c1c; text-decoration: none; }
+.example-card h2 a:hover { text-decoration: underline; }
+.example-card p { margin: 0; color: #444; max-width: none; }
+
+.search { margin: 0 0 1.5rem; }
+.search-row { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin-top: 0.35rem; }
+.search-row input { width: auto; flex: 1 1 14rem; padding: 0.5rem 0.65rem; }
+.search-row button,
+.search-row .button { margin-top: 0; flex: 0 0 auto; }
+.range { color: #5c6370; font-size: 0.925rem; margin: 0 0 0.75rem; }
+
+th .sort {
+  color: #1c1c1c;
+  text-decoration: none;
+  font-weight: 600;
+}
+th .sort:hover { text-decoration: underline; }
+th[aria-sort="ascending"] .sort,
+th[aria-sort="descending"] .sort { text-decoration: underline; text-underline-offset: 0.2em; }
+th[aria-sort="ascending"] .sort::after { content: " ↑"; }
+th[aria-sort="descending"] .sort::after { content: " ↓"; }
+
+.pagination { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.5rem 0 0; align-items: center; }
+.page-link {
+  display: inline-block;
+  min-width: 2.25rem;
+  padding: 0.35rem 0.65rem;
+  text-align: center;
+  border: 1px solid #dde0e5;
+  border-radius: 6px;
+  color: #3a4150;
+  text-decoration: none;
+  background: #fff;
+}
+.page-link:hover { background: #f4f5f7; color: #1c1c1c; }
+.page-link.current {
+  background: #1c1c1c;
+  border-color: #1c1c1c;
+  color: #fff;
+  font-weight: 600;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

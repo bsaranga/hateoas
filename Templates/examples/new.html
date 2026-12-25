@@ -1,6 +1,6 @@
 <h1>New product</h1>
 
-<form method="post" action="/products">
+<form method="post" action="/examples/catalog">
   {{ part.Antiforgery }}
 
   <label for="Name">Name</label>
@@ -16,4 +16,5 @@
   {{ part.StockError? }}
 
   <button type="submit">Save</button>
+  <a class="button secondary" href="/examples/catalog">Cancel</a>
 </form>

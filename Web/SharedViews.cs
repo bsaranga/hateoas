@@ -26,9 +26,9 @@ public partial class Nav
     {
         Current = path.Value switch
         {
-            "/" => "home",
-            "/about" => "about",
-            _ when path.StartsWithSegments("/products") => "products",
+            "/examples" => "examples",
+            "/examples/catalog/new" => "new",
+            _ when path.StartsWithSegments("/examples/catalog") => "catalog",
             _ => "",
         },
     };

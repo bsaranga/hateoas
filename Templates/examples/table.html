@@ -1,0 +1,19 @@
+<table>
+  <thead>
+    <tr>
+      <th scope="col" aria-sort="{{ NameSortAria | htmlAttrSafe }}">
+        <a class="sort" href="{{ NameSortHref | htmlAttrSafe }}">Name</a>
+      </th>
+      <th scope="col" aria-sort="{{ PriceSortAria | htmlAttrSafe }}">
+        <a class="sort" href="{{ PriceSortHref | htmlAttrSafe }}">Price</a>
+      </th>
+      <th scope="col" aria-sort="{{ StockSortAria | htmlAttrSafe }}">
+        <a class="sort" href="{{ StockSortHref | htmlAttrSafe }}">Stock</a>
+      </th>
+      <th scope="col"><span class="visually-hidden">Actions</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    {{ loop.Rows }}
+  </tbody>
+</table>

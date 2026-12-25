@@ -11,6 +11,10 @@ public sealed class ProductCatalog(IProductRepository products)
 {
     public Task<IReadOnlyList<Product>> ListAsync(CancellationToken ct) => products.ListAsync(ct);
 
+    /// <summary>One page of the catalog. Out-of-range pages are clamped by storage to a real page.</summary>
+    public Task<ProductPage> SearchAsync(ProductQuery query, CancellationToken ct) =>
+        products.SearchAsync(query, ct);
+
     public async Task<Result<Product>> AddAsync(string? name, decimal unitPrice, int stock, CancellationToken ct)
     {
         var created = Product.Create(name, unitPrice, stock);

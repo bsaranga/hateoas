@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Hateoas.Features.Products;
+namespace Hateoas.Features.Examples;
 
 /// <summary>
 /// The shape of the "new product" POST body. Every field is a string so that anything
