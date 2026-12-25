@@ -1,0 +1,14 @@
+<h1>Hypermedia Examples</h1>
+<p class="lead">
+  Each example is a page that works by pure HATEOAS: the server sends HTML with the
+  links and forms for every next step. Nothing here needs JavaScript to be usable.
+</p>
+
+<ul class="example-list">
+  {% for example in model.Examples %}
+    <li class="example-card">
+      <h2><a href="{{ example.Href }}">{{ example.Title }}</a></h2>
+      <p>{{ example.Text }}</p>
+    </li>
+  {% endfor %}
+</ul>

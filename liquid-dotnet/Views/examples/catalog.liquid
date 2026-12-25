@@ -1,0 +1,78 @@
+<h1>Product catalog</h1>
+<p class="lead">
+  Search, sort and paginate without scripts. Each column header is a link that carries
+  the current search and order; page links carry the whole state with them.
+</p>
+
+<form class="search" method="get" action="/examples/catalog">
+  <input type="hidden" name="sort" value="{{ model.Sort }}">
+  <input type="hidden" name="dir" value="{{ model.Dir }}">
+
+  <label for="q">Search</label>
+  <div class="search-row">
+    <input id="q" name="q" value="{{ model.Search }}" placeholder="Name contains…">
+    <button type="submit">Search</button>
+    <a class="button secondary" href="{{ model.ClearHref }}">Clear</a>
+    <a class="button secondary" href="/examples/catalog/new">New product</a>
+  </div>
+</form>
+
+{% if model.Notice %}
+  <p class="notice{% if model.Notice.Kind == "error" %} error{% endif %}" role="status">{{ model.Notice.Message }}</p>
+{% endif %}
+
+<p class="range">{{ model.Range }}</p>
+
+{% if model.IsEmpty %}
+  <p>No products match. <a href="{{ model.ClearHref }}">Clear the search</a>.</p>
+{% else %}
+  <table>
+    <thead>
+      <tr>
+        <th scope="col" aria-sort="{{ model.NameSortAria }}">
+          <a class="sort" href="{{ model.NameSortHref }}">Name</a>
+        </th>
+        <th scope="col" aria-sort="{{ model.PriceSortAria }}">
+          <a class="sort" href="{{ model.PriceSortHref }}">Price</a>
+        </th>
+        <th scope="col" aria-sort="{{ model.StockSortAria }}">
+          <a class="sort" href="{{ model.StockSortHref }}">Stock</a>
+        </th>
+        <th scope="col"><span class="visually-hidden">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in model.Rows %}
+        <tr>
+          <td>{{ row.Name }}</td>
+          <td>{{ row.Price }}</td>
+          <td>{% if row.InStock %}{{ row.Stock }} in stock{% else %}Sold out{% endif %}</td>
+          <td class="actions">
+            {% if row.CanSell %}
+              <form method="post" action="/examples/catalog/{{ row.Id }}/sell">
+                <input type="hidden" name="{{ antiforgery.field }}" value="{{ antiforgery.token }}">
+                <button type="submit">Sell one</button>
+              </form>
+            {% endif %}
+            <form method="post" action="/examples/catalog/{{ row.Id }}/delete">
+              <input type="hidden" name="{{ antiforgery.field }}" value="{{ antiforgery.token }}">
+              <button type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endif %}
+
+<nav class="pagination" aria-label="Pages">
+  {% if model.PrevLink %}
+    <a class="page-link" href="{{ model.PrevLink.Href }}">{{ model.PrevLink.Label }}</a>
+  {% endif %}
+  {% for pageLink in model.Pages %}
+    <a class="page-link{% if pageLink.IsCurrent %} current{% endif %}" href="{{ pageLink.Href }}"{% if pageLink.IsCurrent %} aria-current="page"{% endif %}>{{ pageLink.Label }}</a>
+  {% endfor %}
+  {% if model.NextLink %}
+    <a class="page-link" href="{{ model.NextLink.Href }}">{{ model.NextLink.Label }}</a>
+  {% endif %}
+</nav>
