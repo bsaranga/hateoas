@@ -1,0 +1,31 @@
+<section class="hero">
+  <h1>{{ Headline | htmlTextSafe }}</h1>
+  <p class="lead">{{ Lead | htmlTextSafe }}</p>
+  <p class="hero-actions">
+    <a class="button" href="/products">Browse products</a>
+    <a class="button secondary" href="/about">How it is built</a>
+  </p>
+</section>
+
+<section>
+  <h2>What this site shows</h2>
+  <ul class="card-list">
+    {{ loop.Cards }}
+  </ul>
+</section>
+
+<section>
+  <h2>How a request is handled</h2>
+  <ol>
+    <li>A request reaches a route handler in <code>Features/</code>.</li>
+    <li>The handler asks the domain to do the work.</li>
+    <li>A view factory turns the answer into display values.</li>
+    <li>Lissic renders the page inside the shared layout.</li>
+  </ol>
+</section>
+
+<section class="cta">
+  <h2>Try the catalog</h2>
+  <p>Add a product, sell a unit, delete one — each action runs through the domain's rules and reports back with a notice.</p>
+  <p><a class="button" href="/products/new">Add a product</a></p>
+</section>

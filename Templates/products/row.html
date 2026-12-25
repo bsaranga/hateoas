@@ -1,0 +1,15 @@
+<tr>
+  <td>{{ Name | htmlTextSafe }}</td>
+  <td>{{ Price | htmlTextSafe }}</td>
+  <td>{{ branch.Availability [in=>'{{ Stock }} in stock', _=>'Sold out'] }}</td>
+  <td class="actions">
+    <form method="post" action="/products/{{ Id }}/sell">
+      {{ part.Antiforgery }}
+      <button type="submit">Sell one</button>
+    </form>
+    <form method="post" action="/products/{{ Id }}/delete">
+      {{ part.Antiforgery }}
+      <button type="submit">Delete</button>
+    </form>
+  </td>
+</tr>

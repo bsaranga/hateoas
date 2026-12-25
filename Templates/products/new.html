@@ -1,0 +1,19 @@
+<h1>New product</h1>
+
+<form method="post" action="/products">
+  {{ part.Antiforgery }}
+
+  <label for="Name">Name</label>
+  <input id="Name" name="Name" value="{{ Name | htmlAttrSafe }}">
+  {{ part.NameError? }}
+
+  <label for="UnitPrice">Price</label>
+  <input id="UnitPrice" name="UnitPrice" inputmode="decimal" value="{{ UnitPrice | htmlAttrSafe }}">
+  {{ part.UnitPriceError? }}
+
+  <label for="Stock">Stock</label>
+  <input id="Stock" name="Stock" inputmode="numeric" value="{{ Stock | htmlAttrSafe }}">
+  {{ part.StockError? }}
+
+  <button type="submit">Save</button>
+</form>
