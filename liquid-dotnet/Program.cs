@@ -1,17 +1,11 @@
-using Hateoas.Liquid.Domain.Products;
-using Hateoas.Liquid.Features.Examples;
-using Hateoas.Liquid.Infrastructure;
 using Hateoas.Liquid.Rendering;
 using Microsoft.Extensions.FileProviders;
 
-// Kestrel + routing + config + logging. No AddControllers, AddMvc or AddRazorPages anywhere.
+// The smallest app that shows Fluid's view pipeline:
+// endpoint → ViewResult → ViewRenderer → FluidTemplateEngine → HTML.
+
 var builder = WebApplication.CreateSlimBuilder(args);
 
-builder.Services.AddAntiforgery();
-builder.Services.AddSingleton<IProductRepository, InMemoryProductRepository>();
-builder.Services.AddScoped<ProductCatalog>();
-
-// The only line that knows which templating engine is in use.
 builder.Services.AddSingleton<ITemplateEngine>(sp =>
 {
     var env = sp.GetRequiredService<IWebHostEnvironment>();
@@ -28,16 +22,21 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseStaticFiles();
-app.UseAntiforgery();
 
-app.MapGet("/", () => Results.Redirect("/examples"));
-app.MapExamples();
-
-app.Map("/error", () => new ViewResult("errors/500") { Title = "Something went wrong", StatusCode = 500 });
-app.MapFallback((HttpContext http) =>
-    new ViewResult("errors/404") { Title = "Not found", StatusCode = 404 });
+app.MapGet("/", () => Page.View("home", HomeModel.Sample(), "Home"));
+app.Map("/error", () => Page.View("errors/500", null, "Something went wrong", 500));
+app.MapFallback(() => Page.View("errors/404", null, "Not found", 404));
 
 app.Run();
 
-// Lets a test project host the app in memory with WebApplicationFactory<Program>.
-public partial class Program;
+/// <summary>What the home page shows. Formatting and copy live here, not in the template.</summary>
+public sealed record HomeModel(string Message, MessageCard Card)
+{
+    public static HomeModel Sample() => new(
+        Message: "A minimal Kestrel + Fluid page. The layout wraps the view; one partial is included below.",
+        Card: new MessageCard(
+            Title: "Included partial",
+            Body: "This block is rendered by partials/message.liquid. An {% include %} sees the same variables as the page that includes it."));
+}
+
+public sealed record MessageCard(string Title, string Body);
