@@ -1,5 +1,6 @@
 using Hateoas.Liquid.Rendering;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.AspNetCore.Builder;
 
 // The smallest app that shows Fluid's view pipeline:
 // endpoint → ViewResult → ViewRenderer → FluidTemplateEngine → HTML.
@@ -21,7 +22,10 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/error");
 }
 
-app.UseStaticFiles();
+app.UseStaticFiles(new StaticFileOptions {
+    FileProvider = new PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "static")),
+    RequestPath = "/static"
+});
 
 app.MapGet("/", () => Page.View("home", HomeModel.Sample(), "Home"));
 app.Map("/error", () => Page.View("errors/500", null, "Something went wrong", 500));

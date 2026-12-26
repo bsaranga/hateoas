@@ -17,6 +17,7 @@
   <ItemGroup>
     <None Remove="Views\**\*" />
     <Content Include="Views\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="static\**\*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
