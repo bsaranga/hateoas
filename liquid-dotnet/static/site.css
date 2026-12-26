@@ -1,3 +1,5 @@
+/* Base / layout */
+
 body {
   font-family: system-ui, sans-serif;
   line-height: 1.5;
@@ -8,7 +10,8 @@ body {
   flex-direction: column;
 }
 
-.wrap, main {
+/* Block: .layout — the centered content wrapper */
+.layout {
   max-width: 40rem;
   margin-left: auto;
   margin-right: auto;
@@ -17,33 +20,68 @@ body {
   width: 100%;
 }
 
-main {
+/* Block: .main — the page content area */
+.main {
   flex: 1;
   padding-top: 2rem;
   padding-bottom: 3rem;
 }
 
-h1, h2, p { margin: 0 0 1rem; }
-h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.01em; }
-h2 { font-size: 1.25rem; }
-.lead { color: #444; font-size: 1.125rem; }
+/* Block: .content — typography elements inside the page */
+.content h1,
+.content h2,
+.content p {
+  margin: 0 0 1rem;
+}
 
+.content h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.content h2 {
+  font-size: 1.25rem;
+}
+
+/* Modifier: .lead — emphasized intro paragraph */
+.content .lead {
+  color: #444;
+  font-size: 1.125rem;
+}
+
+/* Block: .site-header */
 .site-header {
   background: #f4f5f7;
   border-bottom: 1px solid #dde0e5;
   padding: 1.5rem 0;
 }
-.brand { margin: 0; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
-.tagline { margin: 0.25rem 0 0; color: #5c6370; }
 
+.site-header__brand {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site-header__tagline {
+  margin: 0.25rem 0 0;
+  color: #5c6370;
+}
+
+/* Block: .site-footer */
 .site-footer {
   border-top: 1px solid #dde0e5;
   padding: 1.25rem 0;
   color: #5c6370;
   font-size: 0.925rem;
 }
-.site-footer p { margin: 0; }
 
+.site-footer__copyright {
+  margin: 0;
+}
+
+/* Block: .message */
 .message {
   margin-top: 2rem;
   padding: 1.15rem 1.25rem;
@@ -51,5 +89,12 @@ h2 { font-size: 1.25rem; }
   border-radius: 8px;
   background: #fafbfc;
 }
-.message h2 { margin-bottom: 0.4rem; }
-.message p { margin: 0; color: #444; }
+
+.message__title {
+  margin-bottom: 0.4rem;
+}
+
+.message__body {
+  margin: 0;
+  color: #444;
+}

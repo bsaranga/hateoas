@@ -9,8 +9,10 @@
 </head>
 <body>
   {% include 'partials/header' %}
-  <main>
-    {{ content | raw }}
+  <main class="main layout">
+    <div class="content">
+      {{ content | raw }}
+    </div>
   </main>
   {% include 'partials/footer' %}
 </body>
