@@ -35,4 +35,11 @@ public static class Page
 {
     public static ViewResult View(string view, object? model = null, string? title = null, int statusCode = StatusCodes.Status200OK) =>
         new(view, model) { Title = title, StatusCode = statusCode };
+
+    /// <summary>
+    /// Renders the view inside a specific layout template (name relative to Views/, no extension).
+    /// Pass <c>null</c> to render the view alone — no layout at all.
+    /// </summary>
+    public static ViewResult View(string view, object? model, string? title, string? layout, int statusCode = StatusCodes.Status200OK) =>
+        new(view, model) { Title = title, Layout = layout, StatusCode = statusCode };
 }
