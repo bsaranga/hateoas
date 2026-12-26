@@ -1,0 +1,13 @@
+{% if model.IsEmpty %}
+  {% if model.HasQuery %}
+    <p class="search-results__empty">No results for "{{ model.Query }}".</p>
+  {% else %}
+    <p class="search-results__empty">Type to search.</p>
+  {% endif %}
+{% else %}
+  <ul class="search-results">
+    {% for item in model.Items %}
+      <li><a href="{{ item.Url }}">{{ item.Title }}</a><span class="search-results__desc">{{ item.Description }}</span></li>
+    {% endfor %}
+  </ul>
+{% endif %}

@@ -1,9 +1,10 @@
 using Hateoas.Liquid.Rendering;
+using Hateoas.Liquid.Models;
+using Hateoas.Liquid.Services;
 using Microsoft.Extensions.FileProviders;
-using Microsoft.AspNetCore.Builder;
 
-// The smallest app that shows Fluid's view pipeline:
-// endpoint → ViewResult → ViewRenderer → FluidTemplateEngine → HTML.
+// Endpoint → ViewResult → ViewRenderer → FluidTemplateEngine → HTML.
+// Search is the same URL either way: a fragment for htmx, a full page for everyone else.
 
 var builder = WebApplication.CreateSlimBuilder(args);
 
@@ -14,6 +15,7 @@ builder.Services.AddSingleton<ITemplateEngine>(sp =>
     return new FluidTemplateEngine(views, cache: !env.IsDevelopment());
 });
 builder.Services.AddSingleton<ViewRenderer>();
+builder.Services.AddSingleton<SearchService>();
 
 var app = builder.Build();
 
@@ -22,12 +24,28 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/error");
 }
 
-app.UseStaticFiles(new StaticFileOptions {
+app.UseStaticFiles(new StaticFileOptions
+{
     FileProvider = new PhysicalFileProvider(Path.Combine(app.Environment.ContentRootPath, "static")),
-    RequestPath = "/static"
+    RequestPath = "/static",
 });
 
 app.MapGet("/", () => Page.View("home", HomeModel.Sample(), "Home"));
+
+app.MapGet("/search", (HttpContext http, string? q, SearchService search) =>
+{
+    var model = new SearchModel(q ?? "", search.Search(q ?? ""));
+
+    // One URL, two representations. Branch on HX-Request-Type, not HX-Request:
+    // boosted links send HX-Request too and must get the full page.
+    http.Response.Headers.Vary = "HX-Request-Type";
+    var isFragment = string.Equals(http.Request.Headers["HX-Request-Type"], "partial", StringComparison.OrdinalIgnoreCase);
+
+    return isFragment
+        ? Page.View("search-fragment", model, title: null, layout: null)
+        : Page.View("search", model, "Search");
+});
+
 app.Map("/error", () => Page.View("errors/500", null, "Something went wrong", 500));
 app.MapFallback(() => Page.View("errors/404", null, "Not found", 404));
 
