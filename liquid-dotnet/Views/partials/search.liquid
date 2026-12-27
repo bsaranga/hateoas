@@ -1,18 +1,25 @@
 <div class="search">
   <form method="get" action="/search" role="search">
-    <label for="q">Search</label>
-    <input id="q" name="q" type="search" value="{{ model.Query }}"
-           placeholder="Search the catalog…"
-           hx-get="/search"
-           hx-trigger="input changed delay:250ms"
-           hx-sync="this:replace"
-           hx-target="#results"
-           hx-swap="innerHTML"
-           hx-push-url="true">
-    <button type="submit">Search</button>
-    <span class="htmx-indicator">Searching…</span>
+    <div class="search-head">
+      <label for="q">Search</label>
+      <span class="htmx-indicator">Searching…</span>
+    </div>
+    <div class="search-bar">
+      <input id="q" name="q" type="search" value="{{ model.Query }}"
+             placeholder="Search the catalog…"
+             hx-get="/search"
+             hx-trigger="input changed delay:250ms"
+             hx-sync=".search:replace"
+             hx-target="#results"
+             hx-swap="innerHTML"
+             hx-push-url="true">
+      <button type="submit">Search</button>
+    </div>
   </form>
-  <div id="results">
-    {% if model.Items %}{% include 'partials/search-results' %}{% endif %}
-  </div>
+  <!-- Clear on blur of the input. delay lets a click on a result land first. -->
+  <div id="results"
+       hx-get="/search/clear"
+       hx-trigger="blur delay:150ms from:'#q'"
+       hx-sync=".search:replace"
+       hx-swap="innerHTML">{% if model.Items %}{% include 'partials/search-results' %}{% endif %}</div>
 </div>

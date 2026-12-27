@@ -46,6 +46,9 @@ app.MapGet("/search", (HttpContext http, string? q, SearchService search) =>
         : Page.View("search", model, "Search");
 });
 
+// Empty 200 so htmx can clear #results on blur. 204 would mean "do not swap".
+app.MapGet("/search/clear", () => Results.Content("", "text/html; charset=utf-8"));
+
 app.Map("/error", () => Page.View("errors/500", null, "Something went wrong", 500));
 app.MapFallback(() => Page.View("errors/404", null, "Not found", 404));
 
